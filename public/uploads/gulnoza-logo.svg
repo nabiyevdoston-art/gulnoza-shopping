@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="78%"><stop offset="0" stop-color="#f4e1c8"/><stop offset=".62" stop-color="#cdb18d"/><stop offset="1" stop-color="#8e7254"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1b7"/><stop offset=".45" stop-color="#c28a43"/><stop offset="1" stop-color="#6f4421"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="1200" rx="80" fill="url(#bg)"/>
+  <rect x="50" y="50" width="1100" height="1100" rx="55" fill="none" stroke="#f6dfb8" stroke-opacity=".7" stroke-width="12"/>
+  <g fill="url(#gold)" filter="url(#glow)">
+    <text x="600" y="500" text-anchor="middle" font-family="Georgia,serif" font-size="330" font-style="italic" font-weight="700">G</text>
+    <path d="M500 260c95-85 170-10 205 55 52-68 128-74 175-25-38 18-75 48-101 88-53-41-104-53-167-24-32-16-70-18-112-94Z" fill="#d2a667"/>
+    <path d="M790 350c85 10 128 70 117 146-58-30-103-70-117-146ZM845 410c78-45 150-18 174 48-70 5-125-10-174-48Z" fill="#b98b4e"/>
+  </g>
+  <text x="600" y="760" text-anchor="middle" fill="url(#gold)" filter="url(#glow)" font-family="Georgia,serif" font-size="145">Gulnoza</text>
+  <line x1="250" y1="875" x2="470" y2="875" stroke="#d8b47d" stroke-width="9"/><text x="600" y="900" text-anchor="middle" fill="#fff2c7" font-family="Georgia,serif" font-size="92">Shopping</text><line x1="730" y1="875" x2="950" y2="875" stroke="#d8b47d" stroke-width="9"/>
+</svg>

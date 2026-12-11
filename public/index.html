@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>GULNOZA SHOPPING</title>
+  <link rel="icon" type="image/svg+xml" href="/uploads/gulnoza-logo.svg">
+  <link rel="apple-touch-icon" href="/uploads/gulnoza-logo.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="/config.js"></script>
+  <style>
+    body{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f8fafc;background:#172033;min-height:100vh}
+    body:before{content:"";position:fixed;inset:-30px;z-index:-2;background:radial-gradient(circle at 18% 12%,rgba(96,165,250,.20),transparent 25%),radial-gradient(circle at 82% 18%,rgba(30,64,175,.24),transparent 28%),linear-gradient(145deg,#1b2945,#111827 58%,#1e293b);filter:blur(12px);transform:scale(1.04)}
+    body:after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(15,23,42,.18)}
+    .glass{background:rgba(30,41,59,.58)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:rgba(255,255,255,.12)!important}
+    .product-card{background:rgba(30,41,59,.52)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.10);box-shadow:0 12px 40px rgba(2,6,23,.18)}
+    .filter-btn{background:rgba(51,65,85,.72)!important;color:#e2e8f0!important;border:1px solid rgba(255,255,255,.10);box-shadow:none}
+    .filter-btn.bg-stone-900{background:rgba(245,158,11,.92)!important;color:#172033!important}
+    .bottom-sheet{background:rgba(30,41,59,.92)!important;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:1px solid rgba(255,255,255,.14)}
+    .hide-scroll::-webkit-scrollbar{display:none}.hide-scroll{-ms-overflow-style:none;scrollbar-width:none}
+    .bottom-sheet{transform:translateY(100%);transition:.32s cubic-bezier(.22,.61,.36,1)}.bottom-sheet.open{transform:translateY(0)}
+    .backdrop{opacity:0;pointer-events:none;transition:.25s}.backdrop.open{opacity:1;pointer-events:auto}
+    .glass h1,.glass h2,.glass h3{color:#f8fafc!important}
+    .product-card h3{color:#f8fafc!important}.product-card p{color:#cbd5e1!important}.product-card .text-amber-700{color:#fbbf24!important}
+    #cartSheet h2,#cartSheet .text-stone-400,#cartSheet .text-stone-500{color:#cbd5e1!important}
+    #cartSheet input,#cartSheet #cartItems>div{background:rgba(51,65,85,.72)!important;color:#f8fafc!important;border-color:rgba(255,255,255,.12)!important}
+    #cartSheet input::placeholder{color:#94a3b8}
+  </style>
+</head>
+<body class="pb-28">
+  <header class="glass sticky top-0 z-30 border-b border-white/70">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-2"><img src="/uploads/gulnoza-logo.svg" alt="GULNOZA SHOPPING logotipi" class="h-10 w-10 rounded-xl object-cover ring-1 ring-amber-200/40"><div><h1 class="text-[15px] font-black tracking-[.12em] text-stone-900">GULNOZA SHOPPING</h1><p class="mt-.5 text-[10px] text-amber-700">Oldindan band qiling va olib keting</p></div></div>
+      <div class="flex items-center gap-1.5">
+        <a id="telegramLink" aria-label="Telegram" target="_blank" rel="noopener" class="grid h-9 w-9 place-items-center rounded-full bg-white shadow-sm ring-1 ring-stone-200"><svg viewBox="0 0 24 24" class="h-5 w-5 fill-[#229ED9]"><path d="M21.6 4.1 18.4 20c-.2 1.1-1 1.4-1.9.9l-5.2-3.8-2.5 2.4c-.3.3-.5.5-1.1.5l.4-5.3 9.7-8.8c.4-.4-.1-.6-.7-.2L7 13.1.9 11c-1.2-.4-1.2-1.2.3-1.8L20.3 2c1-.4 1.9.2 1.3 2.1Z"/></svg></a>
+        <a id="instagramLink" aria-label="Instagram" target="_blank" rel="noopener" class="grid h-9 w-9 place-items-center rounded-full bg-white/80 shadow-sm ring-1 ring-white/70"><svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-[#7b5a42]" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#7b5a42" stroke="none"/></svg></a>
+        <a href="/admin.html" aria-label="Boshqaruv" class="grid h-9 w-9 place-items-center rounded-full bg-stone-900/90 text-sm shadow-sm">🔐</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="homeSuccessBanner" class="fixed left-3 right-3 top-[76px] z-[60] mx-auto hidden max-w-xl items-center justify-between bg-green-50 border border-green-400 text-green-700 font-semibold shadow-md rounded-2xl px-4 py-3 transition-all duration-300 sm:left-1/2 sm:right-auto sm:w-full sm:-translate-x-1/2" role="status" aria-live="polite">
+    <span>✅ Buyurtmangiz qabul qilindi</span>
+    <button id="closeHomeSuccessBanner" type="button" class="ml-3 grid h-8 w-8 shrink-0 place-items-center rounded-full text-xl leading-none text-green-700 hover:bg-green-100" aria-label="Xabarni yopish">×</button>
+  </div>
+
+  <main class="mx-auto max-w-6xl px-3 pt-4 sm:px-5">
+    <div class="mb-4"><div class="glass flex items-center rounded-2xl border border-white/70 px-3 shadow-sm"><svg class="h-5 w-5 shrink-0 text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-4.3-4.3m1.3-5.2a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/></svg><input id="searchInput" type="search" class="h-12 w-full bg-transparent px-3 text-sm outline-none placeholder:text-stone-500" placeholder="Mahsulot nomini izlang..."></div></div>
+
+    <div id="filters" class="hide-scroll mb-5 flex gap-2 overflow-x-auto pb-1">
+      <button data-category="all" class="filter-btn shrink-0 rounded-full bg-stone-900 px-4 py-2.5 text-xs font-bold text-white">Barchasi</button>
+      <button data-category="parfyum" class="filter-btn shrink-0 rounded-full bg-white px-4 py-2.5 text-xs font-bold ring-1 ring-stone-200">🌸 Parfyum</button>
+      <button data-category="kiyimlar" class="filter-btn shrink-0 rounded-full bg-white px-4 py-2.5 text-xs font-bold ring-1 ring-stone-200">👗 Kiyimlar</button>
+      <button data-category="idish-tovoq" class="filter-btn shrink-0 rounded-full bg-white px-4 py-2.5 text-xs font-bold ring-1 ring-stone-200">🍽 Idish-tovoq</button>
+    </div>
+
+    <div id="productGrid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"></div>
+  </main>
+
+  <button id="cartButton" class="fixed bottom-5 right-4 z-40 flex h-14 items-center gap-2 rounded-full bg-stone-900 px-4 text-white shadow-2xl ring-4 ring-white/70"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l2.4 11.2A2 2 0 0 0 9.4 16h7.9a2 2 0 0 0 1.9-1.4L21 7H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span id="cartCount" class="grid h-6 min-w-6 place-items-center rounded-full bg-amber-500 px-1 text-xs font-black text-stone-900">0</span></button>
+
+  <div id="backdrop" class="backdrop fixed inset-0 z-40 bg-black/40"></div>
+  <section id="cartSheet" class="bottom-sheet fixed bottom-0 left-0 right-0 z-50 mx-auto max-h-[88vh] max-w-2xl overflow-y-auto rounded-t-[28px] px-4 pb-6 pt-4 shadow-2xl">
+    <div class="mb-3 flex items-center justify-between"><h2 class="text-xl font-black">Savatcha</h2><button id="closeCart" class="grid h-9 w-9 place-items-center rounded-full border border-slate-400/30 bg-slate-800 text-lg text-white" aria-label="Savatchani yopish">×</button></div>
+    <div id="cartItems" class="space-y-2"></div>
+    <div id="orderSuccess" class="hidden mb-4 rounded-2xl border border-emerald-400/30 bg-emerald-500/15 p-4">
+      <div class="mb-2 text-center text-lg font-black text-emerald-300">✅ Buyurtmangiz qabul qilindi</div>
+      <div id="orderSummary" class="mb-3 space-y-1 text-sm text-white"></div>
+      <div class="mb-3 flex items-center justify-between gap-2"><strong id="orderNumber" class="text-xs text-slate-300"></strong><strong id="orderTotal" class="text-sm text-amber-300"></strong></div>
+      <div class="grid grid-cols-2 gap-2"><button type="button" id="confirmOrderBtn" class="h-11 rounded-xl bg-emerald-500 text-sm font-bold text-white">✅ Tasdiqlash</button><button type="button" id="cancelOrderBtn" class="h-11 rounded-xl border border-red-400/40 bg-red-500/15 text-sm font-bold text-red-300">Buyurtmani bekor qilish</button></div>
+    </div>
+    <form id="checkoutForm" autocomplete="off" class="mt-5 space-y-3 border-t border-stone-200 pt-5">
+      <input id="customerName" name="customer_name_auto" autocomplete="off" required maxlength="60" class="h-12 w-full rounded-xl border border-stone-200 bg-white px-4 text-sm outline-none focus:border-amber-600" placeholder="Ismingiz">
+      <input name="customer_phone_auto" autocomplete="off" required inputmode="tel" pattern=".{9,18}" class="h-12 w-full rounded-xl border border-stone-200 bg-white px-4 text-sm outline-none focus:border-amber-600" placeholder="+998 90 123 45 67">
+      <input name="pickup_time_auto" autocomplete="off" required maxlength="80" class="h-12 w-full rounded-xl border border-stone-200 bg-white px-4 text-sm outline-none focus:border-amber-600" placeholder="Bugun soat 16:00 da">
+      <div class="flex items-center justify-between rounded-xl bg-amber-50 px-4 py-3"><span class="text-sm font-bold">Jami</span><strong id="cartTotal" class="text-lg">0 so‘m</strong></div>
+      <div id="checkoutStatus" style="display:none" class="rounded-xl px-3 py-2 text-center text-xs font-bold" role="status"></div>
+      <button id="checkoutSubmit" type="submit" class="h-14 w-full rounded-xl bg-amber-600 text-base font-black text-white shadow-lg shadow-amber-600/20">✅ Band qilish (Bron)</button>
+    </form>
+  </section>
+
+  <script>
+    const formatUZS = value => `${Number(value).toLocaleString('uz-UZ').replace(/,/g,' ')} so‘m`;
+    let products = [];
+    let activeCategory = 'all';
+    let cart = [];
+    let activeOrderId = '';
+    let confirmedItems = [];
+    let confirmedTotal = 0;
+    let telegramCustomerName = '';
+    let homeSuccessBannerTimeout = null;
+
+    document.getElementById('telegramLink').href = window.GULNOZA_CONFIG.telegramUrl;
+    document.getElementById('instagramLink').href = window.GULNOZA_CONFIG.instagramUrl;
+
+    if (window.Telegram?.WebApp) {
+      Telegram.WebApp.ready();
+      Telegram.WebApp.expand();
+      const firstName = Telegram.WebApp.initDataUnsafe?.user?.first_name;
+      if (firstName) {
+        telegramCustomerName = String(firstName);
+        document.getElementById('customerName').value = telegramCustomerName;
+      }
+    }
+
+    async function loadProducts() {
+      try {
+        const response = await fetch('/api/products', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Mahsulotlar yuklanmadi');
+        products = await response.json();
+        cleanCart();
+        renderProducts();
+        renderCart();
+      } catch (_) {
+        document.getElementById('productGrid').innerHTML = '<div class="col-span-full py-12 text-center text-sm text-red-300">Mahsulotlar hozircha yuklanmadi</div>';
+      }
+    }
+
+    function renderProducts() {
+      const query = document.getElementById('searchInput').value.trim().toLocaleLowerCase('uz');
+      const filtered = products.filter(product =>
+        (activeCategory === 'all' || product.category === activeCategory) &&
+        product.name.toLocaleLowerCase('uz').includes(query)
+      );
+
+      document.getElementById('productGrid').innerHTML = filtered.map(product => `
+        <article class="product-card overflow-hidden rounded-[22px] ring-1 ring-white/80">
+          <div class="relative aspect-square overflow-hidden bg-slate-800">
+            <img src="${product.image}" alt="${product.name}" class="h-full w-full object-cover">
+            <span class="absolute left-2 top-2 rounded-full px-2 py-1 text-[9px] font-black ${product.inStock && product.stockQuantity > 0 ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'}">${product.inStock && product.stockQuantity > 0 ? 'Sotuvda bor' : 'Tugagan'}</span>
+          </div>
+          <div class="p-2.5 sm:p-3">
+            <h3 class="min-h-10 text-[13px] font-extrabold leading-5">${product.name}</h3>
+            <p class="mt-1 line-clamp-2 min-h-8 text-[10px] leading-4 text-slate-300">${product.spec}</p>
+            <p class="mt-1 text-[10px] font-bold ${product.stockQuantity > 0 ? 'text-sky-300' : 'text-red-400'}">${product.stockQuantity > 0 ? product.stockQuantity + ' dona mavjud' : 'Tugagan'}</p>
+            <p class="mt-2 text-sm font-black text-amber-400">${formatUZS(product.price)}</p>
+            <button type="button" ${product.inStock && product.stockQuantity > 0 ? '' : 'disabled'} onclick="addToCart('${product.id}')" class="mt-2 h-10 w-full rounded-xl text-xs font-black ${product.inStock && product.stockQuantity > 0 ? 'bg-stone-900 text-white' : 'cursor-not-allowed bg-slate-600 text-slate-400'}">+ Savatchaga</button>
+          </div>
+        </article>
+      `).join('') || '<div class="col-span-full py-16 text-center text-sm text-slate-400">Mahsulot topilmadi</div>';
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderProducts);
+    document.querySelectorAll('.filter-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        activeCategory = button.dataset.category;
+        document.querySelectorAll('.filter-btn').forEach(item => {
+          item.className = 'filter-btn shrink-0 rounded-full bg-white px-4 py-2.5 text-xs font-bold ring-1 ring-stone-200';
+        });
+        button.className = 'filter-btn shrink-0 rounded-full bg-amber-500 px-4 py-2.5 text-xs font-bold text-stone-900';
+        renderProducts();
+      });
+    });
+
+    function cleanCart() {
+      cart = cart.filter(item => {
+        const product = products.find(p => p.id === item.id);
+        return Boolean(product && product.inStock && product.stockQuantity > 0);
+      });
+      cart.forEach(item => {
+        const product = products.find(p => p.id === item.id);
+        item.quantity = Math.min(Math.max(1, Number(item.quantity) || 1), Number(product.stockQuantity));
+      });
+    }
+
+    function addToCart(id) {
+      if (activeOrderId) {
+        activeOrderId = '';
+        confirmedItems = [];
+        confirmedTotal = 0;
+        document.getElementById('orderSuccess').classList.add('hidden');
+        document.getElementById('checkoutForm').classList.remove('hidden');
+      }
+      const product = products.find(p => p.id === id);
+      if (!product || !product.inStock || product.stockQuantity <= 0) {
+        showCartInlineError('Bu mahsulot hozir tugagan');
+        return;
+      }
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        if (existing.quantity >= product.stockQuantity) {
+          showCartInlineError(`Bu mahsulotdan faqat ${product.stockQuantity} dona mavjud`);
+          return;
+        }
+        existing.quantity += 1;
+      } else {
+        cart.push({ id, quantity: 1 });
+      }
+      renderCart();
+      openCart();
+    }
+
+    function changeQuantity(id, delta) {
+      const item = cart.find(i => i.id === id);
+      const product = products.find(p => p.id === id);
+      if (!item || !product) return;
+
+      if (delta > 0 && item.quantity >= product.stockQuantity) {
+        showCartInlineError(`Bu mahsulotdan faqa ${product.stockQuantity} dona mavjud`);
+        return;
+      }
+
+      item.quantity += delta;
+      if (item.quantity <= 0) cart = cart.filter(i => i.id !== id);
+      renderCart();
+    }
+
+    function removeItem(id) {
+      cart = cart.filter(item => item.id !== id);
+      renderCart();
+    }
+
+    function renderCart() {
+      cleanCart();
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cartCount').textContent = count;
+
+      document.getElementById('cartItems').innerHTML = cart.map(item => {
+        const product = products.find(p => p.id === item.id);
+        if (!product) return '';
+        return `<div class="flex items-center gap-3 rounded-2xl bg-slate-800/95 p-2 ring-1 ring-white/15">
+          <img src="${product.image}" alt="${product.name}" class="h-16 w-16 shrink-0 rounded-xl object-cover">
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-xs font-bold text-white">${product.name}</p>
+            <p class="mt-1 text-xs font-black text-amber-400">${formatUZS(product.price)}</p>
+            <p class="mt-0.5 text-[9px] text-sky-300">${product.stockQuantity} dona mavjud</p>
+          </div>
+          <div class="flex shrink-0 items-center gap-1">
+            <button type="button" onclick="changeQuantity('${item.id}',-1)" class="grid h-10 w-10 place-items-center rounded-xl border border-white/20 bg-slate-700 text-xl font-black text-white" aria-label="Bir dona kamaytirish">−</button>
+            <span class="grid h-10 w-8 place-items-center text-base font-black text-white">${item.quantity}</span>
+            <button type="button" ${item.quantity >= product.stockQuantity ? 'disabled' : ''} onclick="changeQuantity('${item.id}',1)" class="grid h-10 w-10 place-items-center rounded-xl border border-white/20 ${item.quantity >= product.stockQuantity ? 'bg-slate-600 text-slate-400' : 'bg-amber-500 text-slate-950'} text-xl font-black" aria-label="Bir dona ko'paytirish">+</button>
+            <button type="button" onclick="removeItem('${item.id}')" class="grid h-9 w-9 place-items-center rounded-lg text-lg text-red-300" aria-label="Savatchadan o'chirish">×</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      const total = cart.reduce((sum, item) => {
+        const product = products.find(p => p.id === item.id);
+        return sum + (product ? product.price * item.quantity : 0);
+      }, 0);
+
+      document.getElementById('cartTotal').textContent = formatUZS(total);
+      document.getElementById('checkoutSubmit').disabled = count === 0;
+      document.getElementById('checkoutSubmit').classList.toggle('opacity-50', count === 0);
+    }
+
+    function openCart() {
+      document.getElementById('backdrop').classList.add('open');
+      document.getElementById('cartSheet').classList.add('open');
+    }
+
+    function closeCart(resetForm = true) {
+      document.getElementById('backdrop').classList.remove('open');
+      document.getElementById('cartSheet').classList.remove('open');
+      if (resetForm) resetCheckoutForm();
+      const status = document.getElementById('checkoutStatus');
+      status.style.display = 'none';
+      status.textContent = '';
+      status.className = 'rounded-xl px-3 py-2 text-center text-xs font-bold';
+    }
+
+    function resetCheckoutForm() {
+      const form = document.getElementById('checkoutForm');
+      form.reset();
+      document.getElementById('customerName').value = telegramCustomerName;
+    }
+
+    function clearCartStorage() {
+      ['cart', 'gulnozaCart', 'gulnoza_cart', 'shoppingCart'].forEach(key => {
+        try { localStorage.removeItem(key); } catch (_) {}
+      });
+    }
+
+    function resetStorefrontToHome() {
+      activeCategory = 'all';
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('.filter-btn').forEach(item => {
+        item.className = 'filter-btn shrink-0 rounded-full bg-white px-4 py-2.5 text-xs font-bold ring-1 ring-stone-200';
+      });
+      const allButton = document.querySelector('.filter-btn[data-category="all"]');
+      if (allButton) allButton.className = 'filter-btn shrink-0 rounded-full bg-amber-500 px-4 py-2.5 text-xs font-bold text-stone-900';
+      renderProducts();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function hideHomeSuccessBanner() {
+      const banner = document.getElementById('homeSuccessBanner');
+      banner.classList.remove('flex');
+      banner.classList.add('hidden');
+    }
+
+    function showHomeSuccessBanner() {
+      const banner = document.getElementById('homeSuccessBanner');
+      if (homeSuccessBannerTimeout) clearTimeout(homeSuccessBannerTimeout);
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      homeSuccessBannerTimeout = setTimeout(hideHomeSuccessBanner, 5000);
+    }
+
+    document.getElementById('cartButton').onclick = openCart;
+    document.getElementById('closeCart').onclick = closeCart;
+    document.getElementById('backdrop').onclick = closeCart;
+
+    document.getElementById('cancelOrderBtn').addEventListener('click', async () => {
+      if (!activeOrderId || !confirmedItems.length) return;
+      if (!confirm('Buyurtmani bekor qilmoqchimisiz?')) return;
+
+      const button = document.getElementById('cancelOrderBtn');
+      button.disabled = true;
+      button.textContent = 'Bekor qilinmoqda...';
+
+      try {
+        const response = await fetch('/api/orders/cancel', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderId: activeOrderId, items: confirmedItems })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'Buyurtmani bekor qilib bo‘lmadi');
+
+        document.getElementById('orderSuccess').classList.add('hidden');
+        document.getElementById('checkoutForm').classList.remove('hidden');
+        resetCheckoutForm();
+        activeOrderId = '';
+        confirmedItems = [];
+        confirmedTotal = 0;
+        await loadProducts();
+        showCartInlineError('Buyurtma bekor qilindi');
+        closeCart();
+      } catch (error) {
+        showCartInlineError(error.message || 'Buyurtmani bekor qilib bo‘lmadi');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Buyurtmani bekor qilish';
+      }
+    });
+
+    document.getElementById('confirmOrderBtn').addEventListener('click', () => {
+      document.getElementById('orderSuccess').classList.add('hidden');
+      document.getElementById('checkoutForm').classList.remove('hidden');
+      document.getElementById('checkoutForm').reset();
+      document.getElementById('customerName').value = telegramCustomerName;
+      activeOrderId = '';
+      confirmedItems = [];
+      confirmedTotal = 0;
+      cart = [];
+      renderCart();
+      closeCart();
+    });
+
+    document.getElementById('checkoutForm').addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const submit = document.getElementById('checkoutSubmit');
+      const status = document.getElementById('checkoutStatus');
+      submit.disabled = true;
+      submit.textContent = 'Yuborilmoqda...';
+      submit.classList.add('opacity-70', 'cursor-wait');
+      status.style.display = 'none';
+      status.textContent = '';
+
+      if (!cart.length) {
+        status.style.display = 'block';
+        status.className = 'rounded-xl px-3 py-2 text-center text-xs font-bold bg-red-500/15 text-red-300';
+        status.textContent = 'Savatcha bo‘sh';
+        submit.disabled = false;
+        submit.textContent = '✅ Band qilish (Bron)';
+        submit.classList.remove('opacity-70', 'cursor-wait');
+        return;
+      }
+
+      const formData = new FormData(event.currentTarget);
+      const name = String(formData.get('customer_name_auto') || '').trim();
+      const phone = String(formData.get('customer_phone_auto') || '').trim();
+      const pickupTime = String(formData.get('pickup_time_auto') || '').trim();
+
+      if (!name || phone.length < 9 || !pickupTime) {
+        status.style.display = 'block';
+        status.className = 'rounded-xl px-3 py-2 text-center text-xs font-bold bg-red-500/15 text-red-300';
+        status.textContent = 'Barcha maydonlarni to‘liq kiriting';
+        submit.disabled = false;
+        submit.textContent = '✅ Band qilish (Bron)';
+        submit.classList.remove('opacity-70', 'cursor-wait');
+        return;
+      }
+
+      const items = cart.map(item => {
+        const product = products.find(p => p.id === item.id);
+        return product && product.inStock && product.stockQuantity >= item.quantity
+          ? { id: product.id, name: product.name, price: product.price, quantity: item.quantity }
+          : null;
+      }).filter(Boolean);
+
+      if (!items.length) {
+        status.style.display = 'block';
+        status.className = 'rounded-xl px-3 py-2 text-center text-xs font-bold bg-red-500/15 text-red-300';
+        status.textContent = 'Savatchadagi mahsulotlar mavjud emas';
+        submit.disabled = false;
+        submit.textContent = '✅ Band qilish (Bron)';
+        submit.classList.remove('opacity-70', 'cursor-wait');
+        return;
+      }
+
+      const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+      try {
+        const telegramWebApp = window.Telegram?.WebApp;
+        const initDataUnsafe = telegramWebApp?.initDataUnsafe || null;
+        const tgUser = initDataUnsafe?.user?.username || initDataUnsafe?.user?.first_name || '';
+        const tgId = initDataUnsafe?.user?.id || null;
+
+        const response = await fetch('/api/order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+          body: JSON.stringify({
+            name,
+            phone,
+            pickupTime,
+            items,
+            total,
+            tg_id: tgId,
+            tg_user: tgUser,
+            initDataUnsafe
+          })
+        });
+        let result = {};
+        try { result = await response.json(); } catch (_) { result = { error: 'Server javobini o‘qib bo‘lmadi' }; }
+        if (!response.ok) throw new Error(result.error || 'Bronni yuborib bo‘lmadi');
+
+        cart = [];
+        clearCartStorage();
+        renderCart();
+        resetCheckoutForm();
+
+        document.getElementById('orderSuccess').classList.add('hidden');
+        document.getElementById('checkoutForm').classList.remove('hidden');
+
+        status.style.display = 'block';
+        status.className = 'bg-green-50 border border-green-300 text-green-700 font-semibold rounded-xl p-3 text-center';
+        status.textContent = '✅ Buyurtmangiz qabul qilindi!';
+
+        submit.disabled = false;
+        submit.textContent = '✅ Band qilish (Bron)';
+        submit.classList.remove('opacity-70', 'cursor-wait');
+
+        try {
+          window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred('success');
+        } catch (_) {}
+
+        setTimeout(() => {
+          closeCart(false);
+          resetStorefrontToHome();
+          showHomeSuccessBanner();
+        }, 1000);
+
+        setTimeout(loadProducts, 100);
+      } catch (error) {
+        status.style.display = 'block';
+        status.className = 'rounded-xl px-3 py-2 text-center text-xs font-bold bg-red-500/15 text-red-300';
+        status.textContent = error.message || 'Bronni yuborib bo‘lmadi';
+        submit.disabled = false;
+        submit.textContent = '✅ Band qilish (Bron)';
+        submit.classList.remove('opacity-70', 'cursor-wait');
+        renderCart();
+      }
+    });
+
+    document.getElementById('closeHomeSuccessBanner').addEventListener('click', () => {
+      if (homeSuccessBannerTimeout) clearTimeout(homeSuccessBannerTimeout);
+      hideHomeSuccessBanner();
+    });
+
+    function showCartInlineError(message) {
+      const status = document.getElementById('checkoutStatus');
+      status.style.display = 'block';
+      status.className = 'rounded-xl px-3 py-2 text-center text-xs font-bold bg-red-500/15 text-red-300';
+      status.textContent = message;
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>

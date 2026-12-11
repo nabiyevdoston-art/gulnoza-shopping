@@ -1,0 +1,42 @@
+[
+  {
+    "id": "p-1796118876250",
+    "name": "ipak kiyim",
+    "category": "kiyimlar",
+    "price": 85000,
+    "spec": "ayolllar romoli qzla 5 dona qogan",
+    "stockQuantity": 12,
+    "inStock": true,
+    "image": "/uploads/product-1796118876243-812577800.jpg"
+  },
+  {
+    "id": "p-1796119040301",
+    "name": "meva solgich",
+    "category": "idish-tovoq",
+    "price": 45000,
+    "spec": "zoridan",
+    "stockQuantity": 5,
+    "inStock": true,
+    "image": "/uploads/product-1796119040297-66904869.jpg"
+  },
+  {
+    "id": "p-1796129155947",
+    "name": "yesnow",
+    "category": "parfyum",
+    "price": 35000,
+    "spec": "zor mahsulot yuz uchun",
+    "stockQuantity": 6,
+    "inStock": true,
+    "image": "/uploads/product-1796129155941-877800876.jpg"
+  },
+  {
+    "id": "p-1796129317069",
+    "name": "centella",
+    "category": "parfyum",
+    "price": 185000,
+    "spec": "yu uchun maxsus",
+    "stockQuantity": 6,
+    "inStock": true,
+    "image": "/uploads/product-1796129317060-870735876.jpg"
+  }
+]

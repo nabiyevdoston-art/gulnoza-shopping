@@ -1,0 +1,84 @@
+[
+  {
+    "id": "GS-30352539",
+    "name": "doston",
+    "phone": "950891529",
+    "pickupTime": "1400",
+    "items": [
+      {
+        "id": "p-1796118876250",
+        "name": "ipak kiyim",
+        "quantity": 1,
+        "price": 85000
+      },
+      {
+        "id": "p-1796129155947",
+        "name": "yesnow",
+        "quantity": 1,
+        "price": 35000
+      },
+      {
+        "id": "p-1796129317069",
+        "name": "centella",
+        "quantity": 1,
+        "price": 185000
+      }
+    ],
+    "total": 305000,
+    "createdAt": "2026-12-01T13:05:52.539Z",
+    "telegramSent": false
+  },
+  {
+    "id": "GS-26449860",
+    "name": "dosto n",
+    "phone": "986664534",
+    "pickupTime": "12:00",
+    "items": [
+      {
+        "id": "p-1796118876250",
+        "name": "ipak kiyim",
+        "quantity": 1,
+        "price": 50000
+      }
+    ],
+    "total": 50000,
+    "createdAt": "2026-12-01T12:00:49.860Z",
+    "telegramSent": false,
+    "status": "cancelled",
+    "cancelledAt": "2026-12-01T12:00:59.980Z"
+  },
+  {
+    "id": "GS-25714805",
+    "name": "doston",
+    "phone": "950891629",
+    "pickupTime": "12:00",
+    "items": [
+      {
+        "id": "p-1796118876250",
+        "name": "ipak kiyim",
+        "quantity": 1,
+        "price": 50000
+      }
+    ],
+    "total": 50000,
+    "createdAt": "2026-12-01T11:48:34.805Z",
+    "telegramSent": false
+  },
+  {
+    "id": "GS-24759173",
+    "name": "dostom",
+    "phone": "950891529",
+    "pickupTime": "12:00",
+    "items": [
+      {
+        "id": "p-1796118876250",
+        "name": "ipak kiyim",
+        "quantity": 1,
+        "price": 50000
+      }
+    ],
+    "total": 50000,
+    "createdAt": "2026-12-01T11:32:39.173Z",
+    "telegramSent": false
+  }
+]

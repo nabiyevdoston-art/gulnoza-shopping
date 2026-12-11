@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>GULNOZA — Boshqaruv</title>
+  <link rel="icon" type="image/svg+xml" href="/uploads/gulnoza-logo.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{background:#172033;color:#f8fafc}body:before{content:"";position:fixed;inset:-30px;z-index:-2;background:radial-gradient(circle at 15% 10%,rgba(96,165,250,.20),transparent 26%),radial-gradient(circle at 85% 20%,rgba(30,64,175,.24),transparent 30%),linear-gradient(145deg,#1b2945,#111827 58%,#1e293b);filter:blur(14px);transform:scale(1.04)}
+    .glass{background:rgba(30,41,59,.58)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:rgba(255,255,255,.12)!important}input,select,textarea{background:rgba(51,65,85,.72)!important;color:#f8fafc!important;border-color:rgba(255,255,255,.12)!important}
+  </style>
+</head>
+<body class="min-h-screen hellowd">
+  <section id="lockScreen" class="fixed inset-0 z-50 grid place-items-center px-5">
+    <div class="glass w-full max-w-sm rounded-[28px] border border-white/70 p-6 text-center shadow-2xl">
+      <div class="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full bg-amber-100/80 text-2xl">🔐</div>
+      <h1 class="text-xl font-black">Boshqaruv paneli</h1>
+      <p class="mt-1 text-sm text-slate-300">Faqat tasdiqlangan egasi kirishi mumkin</p>
+      <input id="pinInput" type="password" maxlength="20" autocomplete="new-password" class="mt-5 h-14 w-full rounded-2xl border border-white/80 text-center text-2xl tracking-[.8em] outline-none" placeholder="Admin paroli">
+      <p id="pinError" class="mt-2 min-h-5 text-sm text-red-400"></p>
+      <button id="pinSubmit" type="button" class="h-12 w-full rounded-2xl bg-stone-900 font-bold text-white">Kirish</button>
+    </div>
+  </section>
+
+  <main id="adminApp" class="hidden mx-auto max-w-5xl px-3 pb-12">
+    <header class="glass sticky top-0 z-30 -mx-3 mb-4 flex items-center justify-between border-b border-white/70 px-4 py-3">
+      <div><h1 class="text-sm font-black tracking-wide">GULNOZA SHOPPING</h1><p class="text-[11px] text-amber-400">Boshqaruv paneli</p></div>
+      <button id="logoutBtn" class="rounded-full bg-white/80 px-3 py-2 text-xs font-bold text-stone-900">Chiqish</button>
+    </header>
+
+    <section class="glass mb-5 rounded-[28px] border border-white/70 p-4 shadow-lg">
+      <h2 class="mb-4 text-lg font-black">Yangi mahsulot qo‘shish</h2>
+      <form id="productForm" class="grid gap-3 sm:grid-cols-2">
+        <label class="sm:col-span-2"><span class="mb-2 block text-xs font-bold text-slate-300">Rasm tanlash</span><input id="imageInput" name="image" type="file" accept="image/*" required class="block w-full text-xs file:mr-3 file:rounded-xl file:border-0 file:bg-stone-900 file:px-4 file:py-3 file:text-xs file:font-bold file:text-white"><img id="imagePreview" class="mt-3 hidden h-40 w-40 rounded-2xl object-cover ring-1 ring-stone-200"></label>
+        <label><span class="mb-1 block text-xs font-bold text-slate-300">Mahsulot nomi</span><input name="name" required maxlength="100" class="h-12 w-full rounded-xl border border-stone-200 px-3 text-sm outline-none"></label>
+        <label><span class="mb-1 block text-xs font-bold text-slate-300">Katalog</span><select name="category" required class="h-12 w-full rounded-xl border border-stone-200 px-3 text-sm"><option value="parfyum">🌸 Parfyum</option><option value="kiyimlar">👗 Kiyimlar</option><option value="idish-tovoq">🍽 Idish-tovoq</option></select></label>
+        <label><span class="mb-1 block text-xs font-bold text-slate-300">Narxi (so‘mda)</span><input name="price" type="number" min="0" required class="h-12 w-full rounded-xl border border-stone-200 px-3 text-sm outline-none"></label>
+        <label><span class="mb-1 block text-xs font-bold text-slate-300">Dona soni</span><input name="stockQuantity" type="number" min="0" required class="h-12 w-full rounded-xl border border-stone-200 px-3 text-sm outline-none"></label>
+        <label><span class="mb-1 block text-xs font-bold text-slate-300">Holati</span><select name="inStock" class="h-12 w-full rounded-xl border border-stone-200 px-3 text-sm"><option value="true">Sotuvda bor</option><option value="false">Tugagan</option></select></label>
+        <label class="sm:col-span-2"><span class="mb-1 block text-xs font-bold text-slate-300">Qisqacha ma’lumot</span><textarea name="spec" required maxlength="180" rows="3" class="w-full resize-none rounded-xl border border-stone-200 px-3 py-3 text-sm outline-none"></textarea></label>
+        <button class="sm:col-span-2 h-[52px] rounded-xl bg-amber-600 text-sm font-black text-white">Mahsulotni qo‘shish</button>
+      </form>
+    </section>
+
+    <section><div class="mb-3 flex items-end justify-between"><h2 class="text-lg font-black">Mahsulotlar</h2><span id="productCount" class="text-xs text-slate-400"></span></div><div id="productList" class="grid gap-3"></div></section>
+  </main>
+
+  <script>
+    const formatUZS=value=>`${Number(value).toLocaleString('uz-UZ').replace(/,/g,' ')} so‘m`;
+    const categoryNames={parfyum:'🌸 Parfyum',kiyimlar:'👗 Kiyimlar','idish-tovoq':'🍽 Idish-tovoq'};
+    const lock=document.getElementById('lockScreen'),app=document.getElementById('adminApp');
+    let adminToken=null;
+
+    function unlock(){lock.classList.add('hidden');app.classList.remove('hidden');loadProducts()}
+    async function submitPassword(){
+      const pin=document.getElementById('pinInput').value;
+      try{const response=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin})});const data=await response.json();if(!response.ok)throw new Error(data.error);adminToken=data.token;document.getElementById('pinInput').value='';unlock()}catch(error){document.getElementById('pinInput').value='';document.getElementById('pinError').textContent=error.message}}
+    document.getElementById('pinSubmit').onclick=submitPassword;
+    document.getElementById('pinInput').onkeydown=e=>{if(e.key==='Enter')submitPassword()};
+    document.getElementById('logoutBtn').onclick=()=>{if(adminToken)fetch('/api/auth/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:adminToken})}).catch(()=>{});adminToken=null;lock.classList.remove('hidden');app.classList.add('hidden');document.getElementById('pinInput').value=''};
+
+    document.getElementById('imageInput').onchange=e=>{const file=e.target.files[0];if(!file)return;const preview=document.getElementById('imagePreview');preview.src=URL.createObjectURL(file);preview.classList.remove('hidden')};
+    document.getElementById('productForm').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget;const submit=form.querySelector('button');submit.disabled=true;try{const response=await fetch('/api/products',{method:'POST',headers:{'x-admin-token':adminToken},body:new FormData(form)});const data=await response.json();if(!response.ok)throw new Error(data.error);form.reset();document.getElementById('imagePreview').classList.add('hidden');await loadProducts()}catch(error){alert(error.message||'Mahsulot qo‘shilmadi')}finally{submit.disabled=false}};
+
+    async function loadProducts(){
+      const response=await fetch('/api/products');const products=await response.json();
+      document.getElementById('productCount').textContent=`${products.length} ta mahsulot`;
+      document.getElementById('productList').innerHTML=products.map(p=>`<article class="glass flex gap-3 rounded-[22px] border border-white/70 p-2 shadow-lg"><img src="${p.image}" class="h-24 w-24 shrink-0 rounded-2xl object-cover"><div class="min-w-0 flex-1 py-1"><span class="rounded-full bg-amber-500/20 px-2 py-1 text-[9px] font-bold text-amber-300">${categoryNames[p.category]}</span><h3 class="mt-1 truncate text-sm font-black">${p.name}</h3><p class="mt-1 text-xs font-black text-amber-300">${formatUZS(p.price)}</p><p class="text-xs text-sky-300">${p.stockQuantity||0} dona qoldi</p><div class="mt-2 flex flex-wrap gap-1.5"><button onclick="toggleStock('${p.id}',${!p.inStock})" class="rounded-lg px-2.5 py-2 text-[10px] font-bold ${p.inStock?'bg-emerald-500/20 text-emerald-300':'bg-red-500/20 text-red-300'}">${p.inStock?'Sotuvda bor':'Tugagan'}</button><button onclick="updatePrice('${p.id}','${p.price}')" class="rounded-lg bg-white/80 px-2.5 py-2 text-[10px] font-bold text-stone-900">Narx</button><button onclick="updateStock('${p.id}',${p.stockQuantity||0})" class="rounded-lg bg-sky-500/20 px-2.5 py-2 text-[10px] font-bold text-sky-200">Dona soni</button><button onclick="deleteProduct('${p.id}')" class="rounded-lg bg-red-500/20 px-2.5 py-2 text-[10px] font-bold text-red-300">O‘chirish</button></div></div></article>`).join('')||'<p class="py-12 text-center text-sm text-slate-400">Mahsulotlar yo‘q</p>';
+    }
+
+    async function toggleStock(id,inStock){await fetch(`/api/products/${id}`,{method:'PATCH',headers:{'Content-Type':'application/json','x-admin-token':adminToken},body:JSON.stringify({inStock})});loadProducts()}
+    async function updatePrice(id,current){const value=prompt('Yangi narxni kiriting (so‘m):',current);if(value===null||value.trim()==='')return;await fetch(`/api/products/${id}`,{method:'PATCH',headers:{'Content-Type':'application/json','x-admin-token':adminToken},body:JSON.stringify({price:Number(value)})});loadProducts()}
+    async function updateStock(id,current){const value=prompt('Yangi dona sonini kiriting:',current);if(value===null||value.trim()==='')return;await fetch(`/api/products/${id}`,{method:'PATCH',headers:{'Content-Type':'application/json','x-admin-token':adminToken},body:JSON.stringify({stockQuantity:Number(value)})});loadProducts()}
+    async function deleteProduct(id){if(!confirm('Bu mahsulotni o‘chirmoqchimisiz?'))return;await fetch(`/api/products/${id}`,{method:'DELETE',headers:{'x-admin-token':adminToken}});loadProducts()}
+  </script>
+</body>
+</html>
